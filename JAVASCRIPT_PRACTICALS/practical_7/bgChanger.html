@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Random Background Changer</title>
+</head>
+<body style="text-align: center; font-family: Arial;">
+
+  <h2>Random Background Changer</h2>
+
+  <button onclick="changeColor()">Change Color</button>
+  <button onclick="startAuto()">Start Auto Change</button>
+  <button onclick="stopAuto()">Stop Auto Change</button>
+
+  <p id="colorCode">Color Code: None</p>
+
+  <script>
+    let intervalId; // for auto change
+
+    //generate random color
+    function getRandomColor() {
+      //random hex color
+      let color = "#" + Math.floor(Math.random() * 16777215).toString(16);
+      return color;
+    }
+    //change background
+    function changeColor() {
+      let newColor = getRandomColor();
+      document.body.style.backgroundColor = newColor; 
+      document.getElementById("colorCode").innerText = "Color Code: " + newColor; 
+    }
+    //auto change
+    function startAuto() {
+      stopAuto(); // avoid multiple intervals
+      intervalId = setInterval(changeColor, 2000);
+    }
+    // Stop auto change
+    function stopAuto() {
+      clearInterval(intervalId);
+    }
+  </script>
+</body>
+</html>
+activity.html
+Page 2 of 2
+Practical 7 group activity
+Ms. Firdous Sadaf M.Ismail
+•
+Sep 25
+100 points
+Due Sep 26, 9:30 AM
+Please make a group of two and select any one activity.
+Discuss among your classmates, same activity selected by only 2 groups not more than that.
+Submit .html file and output screenshot file in this assignment.
+Both members will explain their part of coding.
+Practical 7 DOM Activity.pdf
+PDF
+
+Class comments

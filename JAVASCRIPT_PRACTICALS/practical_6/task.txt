@@ -1,0 +1,169 @@
+/*
+NAME: NIDHI MANGTANI (23070521098)
+SUBJECT: JAVASCRIPT
+PRACTICAL TASK - SMART JOB APPLICATION ANALYZER
+--------------------------------------------------
+TITLE: Intelligent Job Application Data Extractor using String & Regex
+--------------------------------------------------
+
+PROBLEM STATEMENT:
+You are required to build a **JavaScript program** that processes a raw job application text 
+(as if copied from an email or text file).  
+Job applications may include inconsistent formatting, multiple contact details, 
+extra symbols, hashtags, or irregular spacing.  
+
+Your goal is to clean, validate, and extract structured information using 
+JavaScript **string functions** and **regular expressions**.
+
+--------------------------------------------------
+INPUT EXAMPLE:
+--------------------------------------------------
+let application = `
+Applicant: maRy annE thomPSON
+Primary Email: mary.thompson@GMAIL.com
+Alternate Email: thompson.mary@work.co.in
+Contact: +91-9876543210
+Skills: Java , HTML/CSS , ReactJS , Node.js , SQL
+Cover: I am applying for the role of Full Stack Developer!!
+Expected Salary: $ 75,000 per annum
+Tags: #FullStack #Developer #Java #ReactJS #2025Goals
+`;
+
+--------------------------------------------------
+EXPECTED OUTPUT:
+--------------------------------------------------
+{
+  applicant: "Mary Anne Thompson",                 // Name properly formatted
+  primaryEmail: "mary.thompson@gmail.com",         // Lowercased & validated
+  altEmails: ["thompson.mary@work.co.in"],         // Extract all valid remaining emails
+  phone: "+91-9876543210",                         // Valid format with country code
+  skills: ["Java", "HTML/CSS", "ReactJS", "Node.js", "SQL"],  // Cleaned skill list
+  hashtags: ["#FullStack", "#Developer", "#Java", "#ReactJS", "#2025Goals"], // Extracted
+  salary: 75000,                                   // Extracted numeric salary value only
+  wordCount: 20,                                   // Total words in application text
+  vowelCount: 30                                   // Total vowels in full text
+}
+
+--------------------------------------------------
+REQUIREMENTS:
+--------------------------------------------------
+1. **Applicant Name Formatting**
+   - Extract the name line.
+   - Trim extra spaces.
+   - Capitalize each word properly (e.g., "Mary Anne Thompson").
+
+2. **Email Validation & Extraction**
+   - Use Regex to find all valid emails.
+   - First valid email → `primaryEmail`
+   - Remaining → `altEmails[]`
+   - All should be lowercased.
+
+3. **Phone Number Validation**
+   - Accept formats like +91-9876543210.
+   - Must include country code and start with digits 6,7,8,9 after dash.
+   - If invalid → "Invalid phone number".
+
+4. **Skills Processing**
+   - Extract from “Skills:” line.
+   - Split by commas, trim spaces.
+   - Return clean array of skill names.
+
+5. **Hashtag Extraction**
+   - Extract all words beginning with # (hashtags).
+
+6. **Salary Extraction**
+   - Extract numeric part of salary (remove $, commas, currency names, and words).
+   - Convert to integer (e.g., 75,000 → 75000).
+
+7. **Word Count & Vowel Count**
+   - Count total words in full application text.
+   - Count vowels (a, e, i, o, u) in entire text.
+
+--------------------------------------------------
+CONSTRAINTS:
+--------------------------------------------------
+• Use only JavaScript **string methods** and **regex** (no external libraries).  
+• Must create separate reusable functions for each extraction or validation.  
+• Code will be tested with multiple messy text variations (no hardcoding allowed).  
+
+--------------------------------------------------
+APPLICATION INPUT EXAMPLES:
+--------------------------------------------------
+1️⃣ Normal Example
+--------------------------------------------------
+let application1 = `
+Applicant: maRy annE thomPSON
+Primary Email: mary.thompson@GMAIL.com
+Alternate Email: thompson.mary@work.co.in
+Contact: +91-9876543210
+Skills: Java , HTML/CSS , ReactJS , Node.js , SQL
+Cover: I am applying for the role of Full Stack Developer!!
+Expected Salary: $ 75,000 per annum
+Tags: #FullStack #Developer #Java #ReactJS #2025Goals
+`;
+
+--------------------------------------------------
+2️⃣ Messy Example (Invalid Phone, Extra Emails)
+--------------------------------------------------
+let application2 = `
+Applicant: DaNIEL RoBERTsOn
+Primary Email: daniel.rob@company.com
+Alternate Email: drobertson@mail.org dan.rob.personal@GMAIL.COM
+Contact: +91-1234567890
+Skills: Python, Django , Machine Learning,Data Science, AI
+Expected Salary: $120,500 per year
+Note: Please reply only to dan.rob.personal@gmail.com
+Tags: #AI #DataScience #Python #2025Career
+`;
+
+Challenges:
+- Invalid phone (starts with 1)
+- Multiple alternate emails
+- Salary with comma
+- Inconsistent spacing in skills
+
+--------------------------------------------------
+3️⃣ Salary Without $ Symbol, Different Country Code
+--------------------------------------------------
+let application3 = `
+Applicant: soPhia WILSON
+Primary Email: sophia.wilson@MAIL.com
+Contact: +44-7896541230
+Skills: C, C++ , Java , JavaScript , React , Angular
+Cover: Looking forward to joining your team...
+Expected Salary: 95000 INR
+Extra Emails: s.wilson@backup.co.uk sophia_alt@work.com
+Tags: #Developer #Engineer #Cplusplus #React #Angular #NewJob
+`;
+
+Challenges:
+- Different country code (+44)
+- Salary in INR and missing $
+- Extra emails in another line
+- Tricky hashtag: #Cplusplus
+
+--------------------------------------------------
+4️⃣ Special Characters & Mixed Case
+--------------------------------------------------
+let application4 = `
+Random Line: Ignore this text completely
+Applicant: keVin O'BRIEN
+Primary Email: kevin.obrien@MAIL.COM
+Alternate Email: obrien.kevin@dev.org
+Contact: +91-7891234567
+Skills: GoLang , Rust, JavaScript , TypeScript, Node.js
+Cover: I am extremely interested in this--role!!!
+Expected Salary: USD 88,750
+Tags: #GoLang #Rust #JavaScript #TypeScript #Node #CoderLife
+`;
+
+Challenges:
+- Name with apostrophe (O’Brien)
+- Salary in USD with comma
+- Skill names with mixed casing
+- Extra punctuation in cover text
+
+--------------------------------------------------
+END OF TASK DESCRIPTION
+--------------------------------------------------
+*/

@@ -1,0 +1,45 @@
+/*
+NAME: NIDHI MANGTANI (23070521098)
+SUBJECT: JAVASCRIPT
+PRACTICAL 3 - FINAL TASK
+--------------------------------------------------
+TITLE: "THE FAIR GRADER"
+--------------------------------------------------
+
+Scenario:
+Imagine you are a Front-End Developer hired by a school to develop a secure and fair grading interface for internal assessments. 
+This interface will be used by real faculty during an exam session, and it must adapt to the inputs of different students in real-time.
+
+Your task is to build a dynamic grading dashboard that:
+• Accepts input from at least 3 students (using unique names and roll numbers)
+• Accepts their marks in three subjects using different types of form inputs
+• Calculates average and assigns grades using conditional logic
+• Gives custom remarks based on average marks using switch-case
+• Displays results dynamically on screen (not via alert)
+• Prevents invalid entries (negative or above 100)
+• Highlights top scorer’s card visually
+
+You must:
+• Include names and roll numbers of 3 real classmates from their batch
+• Add their own full name and time of completion inside a footer
+• Screenshot the interface after execution and submit it along with code
+• Use a randomized subject selector (drop-down generated from JavaScript array)
+• Implement one custom CSS animation triggered by form submission
+
+--------------------------------------------------
+REQUIREMENTS
+--------------------------------------------------
+Inputs:
+• Student Name (text)
+• Roll Number (number)
+• Subject 1 (range slider)
+• Subject 2 (manual input)
+• Subject 3 (dropdown generated from JS array)
+
+Output (on the same page, no alerts):
+• Average Marks
+• Grade (A, B, C, F) via if-else if
+• Remark via switch-case (Excellent, Good, Needs Improvement, Fail)
+• Highlight card (with shadow or 3D vision) in green for highest scorer
+--------------------------------------------------
+*/

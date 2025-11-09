@@ -1,0 +1,63 @@
+/*
+NAME: NIDHI MANGTANI (23070521098)
+SUBJECT: JAVASCRIPT
+PRACTICAL TASK - SHOPPING CART CALCULATOR
+--------------------------------------------------
+TITLE: Dynamic Shopping Cart with Multi-Level Discounts
+--------------------------------------------------
+
+Problem Statement:
+You are building a **Shopping Cart Calculator** for an e-commerce system.  
+Each item in the cart is represented as an object with the following structure:
+
+{
+  id: Number,
+  name: String,
+  price: Number,
+  qty: Number,
+  category: String
+}
+
+--------------------------------------------------
+TASK REQUIREMENTS:
+--------------------------------------------------
+The program must calculate:
+
+1. **Subtotal**
+   - Compute the sum of all (price × quantity) for all items in the cart.
+
+2. **Discount Rules**
+   - Item-Level Discount:
+     • If quantity ≥ 3, apply a **5% discount** on that specific item.
+   - Category-Level Discount:
+     • If category = "stationery" AND total stationery subtotal > 200,
+       apply an additional **10% discount** on the stationery subtotal.
+
+3. **Final Total**
+   - Compute the final payable total after applying both item-level and category-level discounts.
+
+--------------------------------------------------
+OUTPUT EXPECTATIONS:
+--------------------------------------------------
+The program must display:
+• Subtotal (before discounts)
+• Item Discounts
+• Stationery Discount
+• Final Total (after all discounts)
+
+--------------------------------------------------
+SAMPLE OUTPUT FORMAT:
+--------------------------------------------------
+Item: Pen (×2) = 40  
+Item: Mug (×1) = 150  
+Item: Notebook (×3) = 240 + discount applied  
+---------------------------------------------  
+Subtotal: 430  
+Item Discounts: 12.00  
+Stationery Discount: 21.60  
+Final Total: 396.40  
+
+--------------------------------------------------
+END OF TASK DESCRIPTION
+--------------------------------------------------
+*/

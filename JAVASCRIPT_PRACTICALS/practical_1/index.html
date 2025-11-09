@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SIT Nagpur - Computer Science Department</title>
+<style>
+body {
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+margin: 0;
+padding: 0;
+background: linear-gradient(120deg, #dbe9f4, #f1f6f9);
+color: #102a43;
+text-align: center;
+}
+.navbar ul {
+list-style: none;
+display: flex;
+justify-content: space-evenly;
+background-color: #003366;
+padding: 15px 0;
+margin: 0;
+}
+.navbar ul li {
+color: white;
+font-weight: bold;
+cursor: pointer;
+transition: transform 0.2s ease;
+}
+.navbar ul li:hover {
+transform: scale(1.1);
+
+color: #ffd700;
+}
+.welcome {
+margin-top: 20px;
+font-size: 2rem;
+color: #003366;
+}
+.logo {
+margin-top: 20px;
+width: 150px;
+}
+.about {
+margin: 30px auto;
+padding: 20px;
+width: 80%;
+background-color: #ffffff;
+border-radius: 10px;
+box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+.buttons button {
+margin: 20px;
+padding: 12px 24px;
+font-size: 1rem;
+background-color: #006699;
+color: white;
+border: none;
+border-radius: 8px;
+cursor: pointer;
+transition: background 0.3s ease;
+}
+.buttons button:hover {
+background-color: #004466;
+}
+footer {
+margin-top: 40px;
+padding: 15px;
+background-color: #003366;
+color: white;
+
+}
+</style>
+<script src="main.js" defer></script>
+</head>
+<body>
+<header>
+<nav class="navbar">
+<ul>
+<li>About Us</li>
+<li>Academics</li>
+<li>Admissions</li>
+<li>Institutional Cells</li>
+<li>Faculty</li>
+<li>Research</li>
+<li>Placement</li>
+<li>Institutional Login</li>
+</ul>
+</nav>
+<img src="C:/Users/mangt/OneDrive/Desktop/js/orientation-r.png" alt="SIT Nagpur Logo"
+class="logo">
+<h1 class="welcome" id="welcomeMessage">Welcome to SIT Nagpur - Department of
+Computer Science</h1>
+</header>
+<main>
+<section class="about">
+<h2>About SIT Nagpur</h2>
+<p>SIT Nagpur (Symbiosis Institute of Technology) is a premier engineering institution
+offering quality education and research opportunities. The Department of Computer Science is
+committed to excellence in teaching, innovation, and hands-on technical learning. Students
+benefit from modern labs, strong industry tie-ups, and a culture of curiosity and creativity.</p>
+</section>
+<section class="buttons">
+<button onclick="goToStudentPage()">Visit Student Info Page</button>
+</section>
+</main>
+<footer>
+<p>&copy; 2025 SIT Nagpur | Department of Computer Science</p>
+</footer>
+<!-- Internal JavaScript -->
+<script>
+
+function goToStudentPage() {
+window.location.href = "student.html";
+}
+</script>
+</body>
+</html>

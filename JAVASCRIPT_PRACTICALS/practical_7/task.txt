@@ -1,0 +1,5 @@
+Random Background Changer
+ 1.Click a button to change the page background to a random color.
+ 2.Display the color code on screen.
+ 3.Extra challenge: Auto-change every 2 seconds with start/stop buttons.
+ 4.DOM Skills: style.backgroundColor, Math.random().

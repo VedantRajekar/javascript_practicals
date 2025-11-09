@@ -1,0 +1,63 @@
+/*
+NAME: NIDHI MANGTANI (23070521098)
+SUBJECT: JAVASCRIPT
+PRACTICAL 4 - FINAL INTEGRATION TASK
+--------------------------------------------------
+TITLE: MENU-DRIVEN LIBRARY MANAGEMENT CONSOLE APPLICATION
+--------------------------------------------------
+
+Scenario:
+You are a JavaScript developer working for a Smart Library Management System.
+Your task is to develop a **menu-driven console application** that allows a librarian to perform 
+various book and record management utilities through simple, validated options.
+
+--------------------------------------------------
+APPLICATION REQUIREMENTS
+--------------------------------------------------
+The system must offer the following menu options:
+
+1. Compare two books and return the one with more pages.
+2. Generate a factorial-based library ticket ID.
+3. Check if a note contains the word “Library”.
+4. Store and retrieve a rare book note using a closure.
+5. Reverse an ISBN number and check if it’s a palindrome.
+6. Check if a book title is a palindrome.
+7. Find the square root of total pages read with error handling.
+8. Check if a shelf number is prime.
+
+--------------------------------------------------
+CONDITIONS:
+--------------------------------------------------
+• Each option must:
+  - Accept user input.
+  - Validate inputs using try...catch blocks.
+  - Display results clearly in the console.
+
+• The program must loop until the librarian chooses to exit.
+
+• You must NOT directly copy logic from example implementations.
+  Instead, adapt and design the logic to fit a real-world 
+  Library Management System scenario.
+
+• Code should demonstrate:
+  - Modular function design.
+  - Error handling.
+  - Clean console output.
+  - Practical adaptation of core JavaScript concepts (functions, loops, conditionals, closures).
+
+--------------------------------------------------
+EXPECTED OUTPUT EXAMPLES:
+--------------------------------------------------
+Option 1: Compare two books → "Book with 350 pages is thicker."
+Option 2: Ticket ID → "Generated Library Ticket ID: 120"
+Option 3: Note check → true
+Option 4: Rare Book Note → "Access Denied" / "Rare Book Note"
+Option 5: Reverse ISBN → "Reversed ISBN: 6789 | Palindrome: false"
+Option 6: Book title palindrome → true
+Option 7: Square root of pages → 20
+Option 8: Prime shelf number → true
+
+--------------------------------------------------
+END OF TASK DESCRIPTION
+--------------------------------------------------
+*/

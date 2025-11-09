@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Personal Dashboard (Beginner Friendly)</title>
+  <style>
+    body {
+      font-family: Verdana, sans-serif;
+      transition: all 0.4s ease;
+      text-align: center;
+      padding: 20px;
+    }
+    .dark { background-color: #121212; color: white; }
+    .light { background-color: #ffffff; color: black; }
+    #controls button, select {
+      margin: 6px;
+      padding: 8px 14px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    input[type="text"]{
+      padding:6px 8px;
+      border-radius:4px;
+      border:1px solid #ccc;
+    }
+    textarea {
+      border-radius:6px;
+      border:1px solid #ccc;
+      padding:8px;
+      resize:vertical;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="welcomeText">Welcome!</h1>
+
+  <div id="controls">
+    <input type="text" id="userName" placeholder="Enter your name">
+    <button id="saveUser">Save Name</button>
+    <button id="themeBtn">Switch Theme</button>
+
+    <select id="fontChooser">
+      <option value="14px">Small</option>
+      <option value="16px">Medium</option>
+      <option value="18px">Large</option>
+    </select>
+
+    <button id="resetBtn">Reset Preferences</button>
+  </div>
+
+  <p id="tabCounter"></p>
+
+  <h3>Feedback</h3>
+  <textarea id="feedback" rows="5" cols="40" placeholder="Your feedback..."></textarea>
+
+  <script>
+    // Theme Setup
+    let theme = localStorage.getItem("theme");
+    // If no theme is saved, set default to light
+    if (!theme) {
+      theme = "light";
+      localStorage.setItem("theme", theme);
+    }
+    // Apply the saved or default theme
+    document.body.classList.add(theme);
+
+    // When the theme button is clicked, switch between light and dark
+    document.getElementById("themeBtn").addEventListener("click", function() {
+      if (document.body.classList.contains("light")) {
+        document.body.classList.remove("light");
+        document.body.classList.add("dark");
+        localStorage.setItem("theme", "dark");
+      } else {
+        document.body.classList.remove("dark");
+        document.body.classList.add("light");
+        localStorage.setItem("theme", "light");
+      }
+    });
+
+    // Font Size Setup
+    const fontSelect = document.getElementById("fontChooser");
+    const savedFont = localStorage.getItem("fontSizePref");
+    // If a font size was saved, apply it
+    if (savedFont) {
+      document.body.style.fontSize = savedFont;
+      // set the select value to the saved size if exists
+      fontSelect.value = savedFont;
+    }
+
+    // When user changes the dropdown, save and apply the font size
+    fontSelect.addEventListener("change", function() {
+      const newSize = fontSelect.value; // value is pixel string like "16px"
+      document.body.style.fontSize = newSize;
+      localStorage.setItem("fontSizePref", newSize);
+    });
+
+    // Username Setup
+    const nameInput = document.getElementById("userName");
+    const welcome = document.getElementById("welcomeText");
+    const savedName = localStorage.getItem("username");
+    // If username exists, show it
+    if (savedName) {
+      welcome.textContent = "Welcome, " + savedName + "!";
+      nameInput.value = savedName;
+    }
+    // When save button is clicked, store name and update text
+    document.getElementById("saveUser").addEventListener("click", function() {
+      const name = nameInput.value.trim();
+      if (name !== "") {
+        localStorage.setItem("username", name);
+        welcome.textContent = "Welcome, " + name + "!";
+      }
+    });
+
+    // Session Counter (tab refreshes)
+    let visits = sessionStorage.getItem("visits");
+    // If no visit count exists, start at 0
+    if (!visits) {
+      visits = 0;
+    }
+    // Increase by 1 every time page reloads
+    visits = Number(visits) + 1;
+    sessionStorage.setItem("visits", visits);
+    // Show the visit count on screen
+    document.getElementById("tabCounter").textContent =
+      "This tab has been refreshed " + visits + " time" + (visits === 1 ? "" : "s") + ".";
+
+    // Feedback Storage (session only)
+    const feedbackBox = document.getElementById("feedback");
+    const savedFeedback = sessionStorage.getItem("feedbackText");
+    // Restore feedback text if any
+    if (savedFeedback) {
+      feedbackBox.value = savedFeedback;
+    }
+    // Save feedback as user types
+    feedbackBox.addEventListener("input", function() {
+      sessionStorage.setItem("feedbackText", feedbackBox.value);
+    });
+
+    // Reset Preferences
+    document.getElementById("resetBtn").addEventListener("click", function() {
+      localStorage.clear(); // clear all saved theme, font, and username
+      sessionStorage.removeItem("feedbackText");
+      sessionStorage.removeItem("visits");
+      location.reload(); // reload to apply defaults
+    });
+  </script>
+</body>
+</html>

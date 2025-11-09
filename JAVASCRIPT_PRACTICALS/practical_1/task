@@ -1,0 +1,6 @@
+Design and develop an interactive college department webpage for the SIT Nagpur Computer
+Science Department that displays a welcome message using JavaScript and links to a student
+information page. On the student page, prompt the user for their name, display it using an alert,
+log it to the browser console, and dynamically update the page content using DOM
+manipulation. The solution must demonstrate the use of both internal and external JavaScript in
+a modular structure.

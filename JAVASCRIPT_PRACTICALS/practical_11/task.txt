@@ -1,0 +1,51 @@
+/*
+NAME: NIDHI MANGTANI (23070521098)
+SUBJECT: JAVASCRIPT
+PRACTICAL 11 – Timers, Dynamic UI & ES6 Modules
+--------------------------------------------------
+AIM:
+To implement **JavaScript timers (setTimeout / setInterval)**, **dynamic UI updates**, 
+and **modular code (import/export)** for a responsive class scheduler.
+
+--------------------------------------------------
+TASK SUMMARY:
+--------------------------------------------------
+1. Create a **Class Scheduler** webpage that:
+   • Displays multiple session blocks (HTML, CSS, JS classes).  
+   • Shows a live countdown timer before the next session.  
+   • Highlights the currently active session automatically.  
+   • Responds dynamically to screen resizing (UI changes).  
+   • Handles user clicks using **event delegation**.
+
+--------------------------------------------------
+FILES:
+--------------------------------------------------
+• index.html → main layout and structure  
+• timer.js → countdown + session highlighting logic  
+• ui.js → UI behavior and responsive changes  
+• main.js → imports all modules and runs app  
+• helper.js → (new) handles time formatting or event logging  
+
+--------------------------------------------------
+REQUIREMENTS:
+--------------------------------------------------
+1️⃣ Add a new “Add Session” button → appends a new class block dynamically.  
+2️⃣ Modify countdown → text turns **red when time < 1 minute**.  
+3️⃣ Create helper.js module → for formatting time (mm:ss) or logging activity.  
+4️⃣ Add responsiveness → **font size reduces** when width < 500px.  
+5️⃣ Use ES6 Modules → import/export across JS files (run via local server).  
+
+--------------------------------------------------
+OUTPUT EXPECTATIONS:
+--------------------------------------------------
+✅ Displays all class sessions.  
+✅ Countdown updates every second.  
+✅ Active session highlighted automatically.  
+✅ Color-coded timer when less than 1 minute.  
+✅ Responsive background and font resizing.  
+✅ Clicking a session shows alert using event delegation.  
+
+--------------------------------------------------
+END OF SHORT TASK DESCRIPTION
+--------------------------------------------------
+*/

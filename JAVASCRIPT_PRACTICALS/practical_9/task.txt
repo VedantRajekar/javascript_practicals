@@ -1,0 +1,213 @@
+/*
+QUESTION / REVIEW FOR THE "Personal Dashboard" DEBUG TASK
+Author: Nidhi Mangtani (23070521098)
+Context: Starter code provided by an intern contains multiple bugs and misleading hints.
+This block lists the issues I found, why they are problems (justification), the
+wrong hints, and additional observations. Use this as the "questions / issues" section
+for your task submission and debugging checklist.
+
+------------------------------
+1) THEME STORAGE ISSUES
+------------------------------
+Observed:
+- Two different localStorage keys are used for theme:
+    • "ThemeMode" (read at startup)
+    • "theme"       (written on toggle)
+- Default theme set to "Dark" in code, but requirement says default should be light.
+- Code uses: document.body.classList.add(themeNow.toLowerCase());
+  but later assigns classList directly with document.body.classList = t;
+
+Why it's wrong:
+- Using different keys means the app will never consistently read the value it wrote.
+  Example: If "theme" is saved but startup reads "ThemeMode", the saved value is ignored.
+- .classList is a DOMTokenList — assigning a string to it (document.body.classList = "dark")
+  replaces the whole DOMTokenList object incorrectly; you should use classList.add/remove or
+  set className (document.body.className = t).
+
+Wrong hint:
+- The intern comment "default?" near Dark is misleading — default should be light.
+
+Suggested fix (summary):
+- Choose one consistent key, e.g., "theme" (lowercase).
+- Default to "light" when no saved value.
+- Use classList.add/remove or document.body.className = "light" / "dark".
+- Ensure setItem and getItem use the same key.
+
+------------------------------
+2) FONT SIZE STORAGE & UNITS
+------------------------------
+Observed:
+- Dropdown option values are "small", "medium", "large" (no CSS units).
+- Code stores to localStorage key "fontsizePref" (no camelCase) but later reads "fontSizePref".
+- If saved value is "small" and applied directly to document.body.style.fontSize, it is ignored
+  because CSS expects units (e.g., "14px" or "1rem").
+
+Why it's wrong:
+- Key name mismatch (capitalization) causes load failure.
+- Missing units make the fontSize assignment ineffective or inconsistent across browsers.
+
+Wrong hint:
+- The hint about "small" ≠ "smallpx" is correct but not followed — intern left inconsistent keys.
+
+Suggested fix (summary):
+- Standardize storage key, e.g., "fontSizePref".
+- Use concrete CSS values as select values: "14px", "16px", "18px" (or map semantic names to pixel values).
+- On load, read the exactly-named key and apply document.body.style.fontSize.
+
+------------------------------
+3) USERNAME / GREETING LOGIC
+------------------------------
+Observed:
+- The save handler writes localStorage.name = user; (stores under property 'name')
+- The display reads localStorage.getItem("username") (completely different key)
+- No code to automatically show the saved user at startup.
+
+Why it's wrong:
+- localStorage.name is equivalent to setting a property on the Storage object but is inconsistent
+  and not the same as localStorage.setItem("username", ...). The mismatch means saved value
+  never shows on reload.
+- Using property access vs setItem/getItem is inconsistent and brittle.
+
+Wrong hint:
+- The code comment "hmm..." suggests developer noticed but didn't fix it.
+
+Suggested fix (summary):
+- Pick one consistent key name, e.g., "username".
+- Use setItem/getItem for clarity:
+    localStorage.setItem("username", user);
+    localStorage.getItem("username");
+- On startup, if username exists, set welcome text and input value.
+
+------------------------------
+4) SESSION COUNTER (visits)
+------------------------------
+Observed:
+- Code uses: let count = sessionStorage.getItem("visits") ?? 1;
+- Then: sessionStorage.setItem("visits", count++);
+- The displayed text uses the variable `count` afterwards.
+
+Why it's wrong:
+- sessionStorage.getItem returns a string or null. Using nullish coalescing with 1 is okay,
+  but count is a string when present — must convert to Number before incrementing.
+- Using post-increment count++ inside setItem results in storing the old value, then incrementing the variable.
+  Example flow: if visits = "1": count = "1"; setItem("visits", "1"); count becomes 2; display shows 2,
+  but storage remains "1".
+- The counter should increment the stored value and then persist the new value (or vice versa, consistently).
+
+Wrong hint:
+- "increment after converting the value to a number" is correct but not implemented.
+
+Suggested fix (summary):
+- Read value, convert: let count = Number(sessionStorage.getItem("visits") || 0);
+- Increment: count += 1;
+- Persist: sessionStorage.setItem("visits", String(count));
+- Display using the numeric count.
+
+------------------------------
+5) FEEDBACK STORAGE & RESTORE
+------------------------------
+Observed:
+- On 'keyup' the code stores sessionStorage.setItem("feedbackText", fb.innerHTML);
+- innerHTML is wrong for textarea; should use .value.
+- There is no code that restores feedback from sessionStorage on page load.
+
+Why it's wrong:
+- textarea.innerHTML does not reliably represent user-typed content (value is correct).
+- Missing restoration prevents the session-only draft from being visible after reload.
+
+Wrong hint:
+- The hint suggesting textarea.value not innerHTML was present — intern didn't apply it.
+
+Suggested fix (summary):
+- Save fb.value on input/keyup: sessionStorage.setItem("feedbackText", fb.value);
+- On startup, read const saved = sessionStorage.getItem("feedbackText"); if (saved) fb.value = saved;
+
+------------------------------
+6) RESET PREFERENCES BUTTON (FINAL TASK)
+------------------------------
+Observed / Required:
+- There is no reset button in starter code. The final task asks to add one that:
+  1) Clears all persistent storage (localStorage) but not sessionStorage.
+  2) Reloads the page.
+
+Suggested implementation:
+- Add a button with id "resetBtn".
+- Handler:
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      // Remove persistent keys only
+      localStorage.removeItem("theme");
+      localStorage.removeItem("username");
+      localStorage.removeItem("fontSizePref");
+      // Or simply clear localStorage (but careful if other apps share it): localStorage.clear();
+      location.reload();
+    });
+
+Note: The requirement says "clear all persistent storage (but not sessionStorage)". localStorage.clear() is fine,
+but be aware it removes everything stored by this origin — acceptable for a single-app assignment.
+
+------------------------------
+7) MISCELLANEOUS / BEST PRACTICES ISSUES
+------------------------------
+- Use consistent naming and casing for storage keys across the codebase.
+- Prefer localStorage.setItem/getItem (string keys) rather than property assignment localStorage.name.
+- Always convert values from storage to the expected type (Number(...) for counters).
+- Use addEventListener instead of assigning element.onclick for better composability.
+- Ensure any default values are explicit and documented (default theme = "light", default font = "16px").
+- Comments in starter code are inconsistent and sometimes misleading — e.g., "??" and "hmm...".
+- Avoid directly setting document.body.classList = t; instead do:
+    document.body.classList.remove("light", "dark");
+    document.body.classList.add(t);
+
+------------------------------
+8) SUGGESTED FIX SUMMARY (step-by-step)
+------------------------------
+1. THEME:
+   - Use key "theme".
+   - Default: "light".
+   - Init: const theme = localStorage.getItem("theme") || "light";
+   - Apply: document.body.classList.remove("light","dark"); document.body.classList.add(theme);
+   - Toggle: compute newTheme = theme === "light" ? "dark" : "light"; localStorage.setItem("theme", newTheme);
+
+2. FONT:
+   - Use key "fontSizePref".
+   - Use CSS values in <option> (e.g., "14px","16px","18px").
+   - Read and apply at startup.
+
+3. USERNAME:
+   - Use key "username".
+   - Save on click: localStorage.setItem("username", name);
+   - On load: if username exists set welcome text and input value.
+
+4. VISITS (sessionStorage):
+   - let visits = Number(sessionStorage.getItem("visits") || 0);
+   - visits += 1;
+   - sessionStorage.setItem("visits", String(visits));
+   - Display visits.
+
+5. FEEDBACK (sessionStorage):
+   - Save: sessionStorage.setItem("feedbackText", fb.value) on input.
+   - Load: const saved = sessionStorage.getItem("feedbackText"); if (saved) fb.value = saved;
+
+6. RESET BUTTON:
+   - Add button in HTML.
+   - Handler: localStorage.clear(); location.reload();
+
+------------------------------
+9) QUESTIONS YOU CAN ADD TO THE TASK (for submission)
+------------------------------
+- Which localStorage key should be authoritative for theme — "theme" or "ThemeMode"? (Answer: use "theme")
+- Should font dropdown store semantic names ("small") or actual CSS sizes ("14px")? (Answer: store CSS sizes)
+- Should we clear all localStorage or only the keys used by this app on reset? (Answer: localStorage.clear() is simplest,
+  but removing only specific keys is safer if multiple apps share the domain.)
+- Should username storage use setItem/getItem or property assignment? (Answer: use setItem/getItem)
+
+------------------------------
+10) FINAL NOTE (why this matters)
+------------------------------
+These mistakes are typical intern mistakes: inconsistent key names, wrong DOM API usage, and type mismatches.
+They lead to non-deterministic behavior and poor UX (preferences not persisting, counters not incrementing,
+user data lost). Fixing them improves reliability and is essential for tests that will validate persistence across reloads.
+
+--------------------------------------------------
+End of issues/questions block — please incorporate fixes accordingly.
+*/

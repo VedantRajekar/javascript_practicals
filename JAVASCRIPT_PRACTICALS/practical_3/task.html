@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Grading Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .highlight {
+      border: 2px solid green;
+      box-shadow: 0 0 10px green;
+      padding: 10px;
+      margin: 10px 0;
+    }
+    .student-card {
+      border: 1px solid #aaa;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    footer {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Grading Dashboard</h2>
+
+<form id="gradeForm">
+  <label>Student Name: <input type="text" id="name" required></label><br><br>
+  <label>Roll Number: <input type="text" id="roll" required></label><br><br>
+
+  <label>Subject 1:
+    <select id="sub1"></select>
+    <input type="range" id="mark1" min="0" max="100" value="50" oninput="document.getElementById('m1val').innerText=this.value">
+    <span id="m1val">50</span>
+  </label><br><br>
+
+  <label>Subject 2:
+    <select id="sub2"></select>
+    <input type="number" id="mark2" min="0" max="100" required>
+  </label><br><br>
+
+  <label>Subject 3:
+    <select id="sub3"></select>
+    <select id="mark3">
+      <option value="100">100</option>
+      <option value="90">90</option>
+      <option value="80">80</option>
+      <option value="70">70</option>
+      <option value="60">60</option>
+      <option value="50">50</option>
+      <option value="40">40</option>
+      <option value="30">30</option>
+      <option value="20">20</option>
+      <option value="10">10</option>
+      <option value="0">0</option>
+    </select>
+  </label><br><br>
+
+  <button type="submit">Submit</button>
+</form>
+
+<div id="results"></div>
+
+<footer align="center">
+  Made by Nidhi Mangtani | Time: 2/8/2025, 1:47 AM
+</footer>
+
+<script>
+  const subjects = ["English", "Math", "Science"];
+
+  // Populate subject dropdowns
+  subjects.forEach(sub => {
+    document.getElementById('sub1').innerHTML += `<option>${sub}</option>`;
+    document.getElementById('sub2').innerHTML += `<option>${sub}</option>`;
+    document.getElementById('sub3').innerHTML += `<option>${sub}</option>`;
+  });
+
+  let topScore = -1;
+
+  document.getElementById('gradeForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById('name').value;
+    const roll = document.getElementById('roll').value;
+    const m1 = parseInt(document.getElementById('mark1').value);
+    const m2 = parseInt(document.getElementById('mark2').value);
+    const m3 = parseInt(document.getElementById('mark3').value);
+
+    const total = m1 + m2 + m3;
+    const avg = total / 3;
+
+    let grade = "";
+    if (avg >= 90) grade = "A+";
+    else if (avg >= 80) grade = "A";
+    else if (avg >= 70) grade = "B";
+    else if (avg >= 60) grade = "C";
+    else if (avg >= 50) grade = "D";
+    else grade = "F";
+
+    let remark = "";
+    switch (grade) {
+      case "A+": remark = "Outstanding"; break;
+      case "A": remark = "Excellent"; break;
+      case "B": remark = "Good"; break;
+      case "C": remark = "Average"; break;
+      case "D": remark = "Needs Improvement"; break;
+      default: remark = "Fail"; break;
+    }
+
+    const card = document.createElement('div');
+    card.className = "student-card";
+    if (total > topScore) {
+      topScore = total;
+      // Remove previous highlights
+      document.querySelectorAll('.student-card').forEach(c => c.classList.remove('highlight'));
+      card.classList.add('highlight');
+    }
+
+    card.innerHTML = `<strong>${name}</strong> (Roll: ${roll})<br>
+      Total: ${total} | Grade: ${grade} | Remark: ${remark}`;
+    document.getElementById('results').appendChild(card);
+
+    this.reset();
+    document.getElementById('m1val').innerText = 50;
+  });
+</script>
+
+</body>
+</html>

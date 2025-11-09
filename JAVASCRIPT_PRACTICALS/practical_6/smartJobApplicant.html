@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Job Application Analyzer</title>
+<style>
+body { font-family: Arial; padding: 20px; }
+textarea { width: 100%; height: 200px; }
+pre { background: #f5f5f5; padding: 10px; border: 1px solid #ddd; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h2>Smart Job Application Analyzer</h2>
+<textarea id="application"></textarea><br>
+<button onclick="analyze()">Analyze</button>
+<pre id="output"></pre>
+
+<script>
+function analyze() {
+let text = document.getElementById("application").value;
+
+// name
+let applicant = (text.match(/Applicant:\s*(.+)/i) || [])[1] || "";
+applicant = applicant.trim().replace(/\s+/g, " ")
+  .toLowerCase()
+  .replace(/\b\w/g, c => c.toUpperCase());
+
+// main email
+let primaryEmail = (text.match(/Primary Email:\s*([^\s]+)/i) || [])[1] || "";
+
+// all mails
+let allEmails = text.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g) || [];
+let altEmails = allEmails.filter(e => e.toLowerCase() !== primaryEmail.toLowerCase());
+altEmails = [...new Set(altEmails.map(e => e.toLowerCase()))];
+
+// phone (only india)
+let phone = (text.match(/Contact:\s*(.+)/i) || [])[1] || "";
+let phonePattern = /^(?:\+91[-\s]?|91[-\s]?|0)?[6-9]\d{9}$/;
+let phoneValid = phonePattern.test(phone) ? phone : "Invalid phone number";
+
+// skills
+let skills = (text.match(/Skills:\s*(.+)/i) || [])[1] || "";
+skills = skills.split(",").map(s => s.trim()).filter(Boolean);
+
+// salary
+let salaryMatch = text.match(/Expected Salary:\s*[^0-9]*([\d,]+)/i)
+let salary = 0
+if (salaryMatch) {
+  salary = parseInt(salaryMatch[1].replace(/,/g, ""))
+}
+
+// tags
+let hashtags = text.match(/#[A-Za-z0-9]+/g) || [];
+
+// word & vowels
+let words = text.split(/\s+/).filter(Boolean).length;
+let vowels = (text.match(/[aeiouAEIOU]/g) || []).length;
+
+let output =
+`{
+applicant: "${applicant}",
+primaryEmail: "${primaryEmail}",
+altEmails: [${altEmails.map(e => `"${e}"`).join(", ")}],
+phone: "${phoneValid}",
+skills: [${skills.map(s => `"${s}"`).join(", ")}],
+hashtags: [${hashtags.map(h => `"${h}"`).join(", ")}],
+salary: ${salary},
+wordCount: ${words},
+vowelCount: ${vowels}
+}`;
+
+document.getElementById("output").innerText = output;
+}
+</script>
+</body>
+</html>
